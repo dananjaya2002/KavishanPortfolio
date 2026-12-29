@@ -27,6 +27,7 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
   useEffect(() => {
     if (!isOpen) return undefined;
     const previouslyFocused = document.activeElement;
+    const entrySlug = dialogRef.current?.dataset.project;
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
@@ -54,7 +55,17 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
       window.clearTimeout(shareTimerRef.current);
       window.removeEventListener("keydown", handleKeyDown);
       document.body.classList.remove("modal-open");
-      previouslyFocused?.focus();
+      window.setTimeout(() => {
+      if (previouslyFocused?.isConnected && previouslyFocused !== document.body) {
+        previouslyFocused.focus();
+      } else {
+        // Direct links have no opener. The project may also be on another page.
+        const card = document.querySelector('.project-card-open[data-project="' + CSS.escape(entrySlug) + '"]');
+        const target = card || document.querySelector(".project-search input");
+        target?.focus({ preventScroll: true });
+        (card?.closest("article") || target)?.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      }, 0);
     };
   }, [isOpen, onClose]);
 
@@ -103,7 +114,7 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
 
   return (
     <div className="modal-backdrop project-modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <section ref={dialogRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onMouseDown={(event) => event.stopPropagation()}>
+      <section data-project={project.slug} ref={dialogRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onMouseDown={(event) => event.stopPropagation()}>
         <header className="project-modal-header">
           <div className="project-modal-heading">
             <span className="eyebrow">Project details</span>

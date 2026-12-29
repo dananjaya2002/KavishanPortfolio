@@ -16,7 +16,16 @@ function Navbar({ brand, nav, theme, onThemeToggle, onResumeOpen }) {
       }
     };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    const closeOutside = (event) => {
+      if (!menuButtonRef.current?.closest("header")?.contains(event.target)) setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -87,7 +96,7 @@ function Navbar({ brand, nav, theme, onThemeToggle, onResumeOpen }) {
         >
           <Icon name={theme === "dark" ? "Sun" : "Moon"} />
         </button>
-        <button className="nav-resume" type="button" onClick={() => { onResumeOpen(); setIsOpen(false); }}>
+        <button className="nav-resume" type="button" onClick={() => { if (isOpen) menuButtonRef.current?.focus(); setIsOpen(false); onResumeOpen(); }}>
           Resume
         </button>
       </nav>

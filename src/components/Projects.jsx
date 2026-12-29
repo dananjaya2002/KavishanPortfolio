@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { Icon } from "../iconMap.jsx";
 import ProjectCard from "./ProjectCard.jsx";
 import ProjectDetailsModal from "./ProjectDetailsModal.jsx";
@@ -11,6 +12,14 @@ function projectUrl(slug) {
   return url;
 }
 
+function shareProjectUrl(slug) {
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  const url = new URL(canonical || "https://kavishan.sdkonline.dev/");
+  url.search = "";
+  url.searchParams.set("project", slug);
+  url.hash = "projects";
+  return url;
+}
 function Projects({ projects }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
@@ -68,6 +77,7 @@ function Projects({ projects }) {
   const changePage = (next) => {
     directionRef.current = next > currentPage ? 1 : -1;
     setPage(next);
+    document.getElementById("projects-grid")?.scrollIntoView({ block: "start" });
   };
   const selectedIndex = selectedProject
     ? orderedProjects.findIndex((project) => project.slug === selectedProject.slug)
@@ -135,19 +145,23 @@ function Projects({ projects }) {
 
   return (
     <section id="projects" className="section">
-      <SectionHeader number="01" eyebrow="Selected work" title={projects.title} intro="Products, platforms, and experiments. Each one, a problem worth solving." />
+      <SectionHeader number="01" eyebrow="Selected work" title={showAll ? "Project Collection" : projects.title} intro="Products, platforms, and experiments. Each one, a problem worth solving." />
       <label className="project-search">
         <span>Search the collection</span>
         <input type="search" placeholder="Project, technology, or idea…" value={searchTerm} onChange={(event) => { setSearchTerm(event.target.value); setPage(1); setShowAll(true); }} />
-        <Icon name="ArrowUpRight" size={17} />
+        <Search aria-hidden="true" size={17} />
       </label>
-      <div className="filter-group" aria-label="Project filters">
+      <select className="project-category-select" aria-label="Project category" value={showAll ? activeFilter : "featured"} onChange={(event) => event.target.value === "featured" ? toggleAll() : selectFilter(event.target.value)}>
+        <option value="featured">Featured Projects</option>
+        {projects.filters.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+      </select>
+      <div className="filter-group" role="group" aria-label="Project filters">
         {projects.filters.map((filter) => (
           <button
-            className={activeFilter === filter.value ? "is-active" : ""}
+            className={showAll && activeFilter === filter.value ? "is-active" : ""}
             key={filter.value}
             type="button"
-            aria-pressed={activeFilter === filter.value}
+            aria-pressed={showAll && activeFilter === filter.value}
             onClick={() => selectFilter(filter.value)}
           >
             {filter.label}
@@ -172,7 +186,7 @@ function Projects({ projects }) {
         <p className="collection-count" role="status" aria-live="polite" aria-atomic="true">
           {collection.length ? `Showing ${start + 1}–${Math.min(start + pageSize, collection.length)} of ${collection.length} projects` : "No matching projects"}
         </p>
-        <div className="pagination-slot">
+        <div className="pagination-slot" hidden={pageCount <= 1}>
         {pageCount > 1 && <nav className="pagination-buttons" aria-label="Project pages">
           <button type="button" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)} aria-controls="projects-grid">Previous</button>
           <span className="page-numbers">{Array.from({ length: pageCount }, (_, index) => <button type="button" key={index} aria-label={`Project page ${index + 1}`} aria-current={currentPage === index + 1 ? "page" : undefined} onClick={() => changePage(index + 1)} aria-controls="projects-grid">{index + 1}</button>)}</span>
@@ -189,7 +203,7 @@ function Projects({ projects }) {
         project={selectedProject}
         previousProject={previousProject}
         nextProject={nextProject}
-        shareUrl={selectedProject ? projectUrl(selectedProject.slug).toString() : ""}
+        shareUrl={selectedProject ? shareProjectUrl(selectedProject.slug).toString() : ""}
         onNavigate={navigateProject}
         onClose={closeProject}
       />
