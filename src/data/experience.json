@@ -12,12 +12,12 @@
       "title": "Software Engineer",
       "employmentType": "Contract",
       "company": "Department of Agrarian Development",
-      "dates": "Apr 2026 \u2013 Present",
+      "dates": "Apr 2026 – Nov 30, 2026",
       "location": "Colombo, Sri Lanka",
-      "description": "Design, develop, and maintain software applications supporting the Department's operational and digital-service requirements while continuing to enhance existing departmental systems.",
+      "description": "Developed and maintained applications for the Department’s internal operations.",
       "achievements": [
-        "Independently developed and currently maintain DAD TV, an internal broadcasting and media-management platform used by the Department.",
-        "Maintain and expand the FarmerNet web platform, including the ongoing development of its next version."
+        "Independently developed and maintained DAD TV, an internal broadcasting and media-management platform.",
+        "Maintained FarmerNet and contributed to development of the next version."
       ],
       "technologies": ["React", "TypeScript", "Node.js", "PHP", "MySQL", "Linux", "OpenShift", "Docker", "Podman"]
     },

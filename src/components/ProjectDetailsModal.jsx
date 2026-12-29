@@ -56,15 +56,16 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
       window.removeEventListener("keydown", handleKeyDown);
       document.body.classList.remove("modal-open");
       window.setTimeout(() => {
-      if (previouslyFocused?.isConnected && previouslyFocused !== document.body) {
-        previouslyFocused.focus();
-      } else {
-        // Direct links have no opener. The project may also be on another page.
+        if (document.activeElement !== document.body) return;
+        if (previouslyFocused?.isConnected && previouslyFocused !== document.body) {
+          previouslyFocused.focus();
+          return;
+        }
+        // A direct link may open a project from another collection page.
         const card = document.querySelector('.project-card-open[data-project="' + CSS.escape(entrySlug) + '"]');
         const target = card || document.querySelector(".project-search input");
         target?.focus({ preventScroll: true });
         (card?.closest("article") || target)?.scrollIntoView({ block: "center", behavior: "instant" });
-      }
       }, 0);
     };
   }, [isOpen, onClose]);
@@ -137,7 +138,7 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
               {videoStatus === "error" ? (
                 <div className="project-player-error" role="alert"><Icon name="Triangle" size={28} /><span>The project video could not be loaded.</span></div>
               ) : (
-                <video key={project.slug} ref={videoRef} src={project.video} poster={project.image || undefined} controls muted playsInline tabIndex="0" preload="metadata" aria-label={`${project.title} demo video`} onPlaying={() => setVideoStatus("ready")} onWaiting={() => setVideoStatus("loading")} onError={() => setVideoStatus("error")} />
+                <video key={project.slug} ref={videoRef} src={project.video} poster={project.image || undefined} controls muted playsInline tabIndex="0" preload="none" aria-label={`${project.title} demo video`} onPlaying={() => setVideoStatus("ready")} onWaiting={() => setVideoStatus("loading")} onError={() => setVideoStatus("error")} />
               )}
               </>
             ) : project.image ? (
@@ -197,7 +198,7 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
                             {flow.steps.map((step, index) => (
                               <div className="architecture-step-wrap" key={step}>
                                 <span className="architecture-step">{step}</span>
-                                {index < flow.steps.length - 1 && <span className="architecture-arrow" aria-hidden="true">→</span>}
+                                {index < flow.steps.length - 1 && <Icon name="ChevronRight" className="architecture-arrow" size={17} />}
                               </div>
                             ))}
                           </div>
@@ -206,6 +207,12 @@ function ProjectDetailsModal({ project, previousProject, nextProject, shareUrl, 
                       {architecture.deployment && <p className="architecture-deployment"><Icon name="Container" size={18} /> {architecture.deployment}</p>}
                     </div>
                   )}
+                </section>
+              )}
+              {details.checks && (
+                <section className="project-detail-section">
+                  <h3>Verification</h3>
+                  <p className="project-overview">{details.checks}</p>
                 </section>
               )}
               {gallery.length > 0 && (

@@ -1,179 +1,159 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 import useReducedMotion from "../hooks/useReducedMotion.js";
 import engineeringModes from "../data/engineeringModes.json";
+import { drawAtom } from "./atomScene.js";
 
-const FACES = ["front", "back", "left", "right", "top", "bottom"];
-const INITIAL = { x: -18, y: 32 };
+const INITIAL_VIEW = { x: -.12, y: .21 };
+const ROTATE_STEP = Math.PI / 15;
+const KEYS = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+const clampTilt = (x) => Math.max(-1.32, Math.min(1.32, x));
 
-function DeveloperVisual({ engineeringMode, onEngineeringModeChange }) {
-  const modeIndex = Math.max(0, engineeringModes.findIndex((mode) => mode.id === engineeringMode));
+export default function DeveloperVisual({ engineeringMode, onEngineeringModeChange, theme }) {
+  const modeIndex = Math.max(0, engineeringModes.findIndex(({ id }) => id === engineeringMode));
   const [paused, setPaused] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(!document.hidden);
-  const [dragging, setDragging] = useState(false);
-  const [epoch, setEpoch] = useState(0);
+  const [dialogOpen, setDialogOpen] = useState(() => document.body.classList.contains("modal-open"));
   const reduced = useReducedMotion();
-  const rootRef = useRef(null);
   const sceneRef = useRef(null);
-  const orientation = useRef({ ...INITIAL });
-  const parallax = useRef({ x: 0, y: 0 });
-  const dragRef = useRef(null);
-  const frameRef = useRef(0);
+  const canvasRef = useRef(null);
+  const redraw = useRef(null);
+  const view = useRef({ ...INITIAL_VIEW });
+  const pointer = useRef({ x: 0, y: 0 });
+  const drag = useRef(null);
+  const elapsed = useRef(0);
+  const running = visible && pageVisible && !dialogOpen && !dragging && !paused && !reduced;
 
-  // JS owns two outer transform layers; CSS alone owns the inner idle rotation.
-  const paint = useCallback(() => {
-    if (frameRef.current) return;
-    frameRef.current = requestAnimationFrame(() => {
-      frameRef.current = 0;
-      const scene = sceneRef.current;
-      if (!scene) return;
-      scene.style.setProperty("--tilt-x", `${orientation.current.x}deg`);
-      scene.style.setProperty("--tilt-y", `${orientation.current.y}deg`);
-      scene.style.setProperty("--pointer-tilt-x", `${parallax.current.x}deg`);
-      scene.style.setProperty("--pointer-tilt-y", `${parallax.current.y}deg`);
-    });
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .1 });
+    observer.observe(sceneRef.current);
+    const onVisibilityChange = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    const watchDialog = new MutationObserver(() => setDialogOpen(document.body.classList.contains("modal-open")));
+    watchDialog.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      observer.disconnect();
+      watchDialog.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
-  const finishDrag = useCallback((pointerId) => {
-    const drag = dragRef.current;
-    if (!drag || (pointerId !== undefined && pointerId !== drag.pointerId)) return;
-    // Clear first: releasePointerCapture can synchronously emit lostpointercapture.
-    dragRef.current = null;
-    setDragging(false);
-    const root = rootRef.current;
-    if (root?.hasPointerCapture(drag.pointerId)) root.releasePointerCapture(drag.pointerId);
-    paint();
-  }, [paint]);
-
-  const reset = useCallback(() => {
-    finishDrag();
-    orientation.current = { ...INITIAL };
-    parallax.current = { x: 0, y: 0 };
-    paint();
-    setPaused(false);
-    setEpoch((current) => current + 1);
-  }, [finishDrag, paint]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const observer = "IntersectionObserver" in window
-      ? new IntersectionObserver(([entry]) => {
-        setVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) finishDrag();
-      }, { threshold: 0.1 })
-      : null;
-    if (observer) observer.observe(root);
-    else setVisible(true);
-    const updateVisibility = () => {
-      setPageVisible(!document.hidden);
-      if (document.hidden) finishDrag();
+  useLayoutEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas.getContext("2d");
+    if (!context) return undefined;
+    let frame = 0;
+    let previous = null;
+    let width = 0;
+    let height = 0;
+    const request = () => {
+      if (!frame && width && height) frame = requestAnimationFrame(paint);
     };
-    document.addEventListener("visibilitychange", updateVisibility);
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", updateVisibility);
-      cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
-    };
-  }, [finishDrag]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (reduced) {
-      finishDrag();
-      setDragging(false);
-      parallax.current = { x: 0, y: 0 };
-      paint();
-      return undefined;
+    // The clock runs only while the artwork is in view. Clamp a delayed frame to avoid jumps.
+    function paint(now) {
+      frame = 0;
+      if (running && previous !== null) elapsed.current += Math.min((now - previous) / 1000, .05);
+      previous = now;
+      drawAtom(context, width, height, {
+        x: view.current.x + (reduced ? 0 : pointer.current.x),
+        y: view.current.y + (reduced ? 0 : pointer.current.y),
+      }, elapsed.current, theme === "dark");
+      if (running) request();
     }
-    const move = (event) => {
-      if (event.pointerType !== "mouse") return;
-      const drag = dragRef.current;
-      if (drag) {
-        if (drag.pointerId !== event.pointerId) return;
-        orientation.current = {
-          x: Math.max(-80, Math.min(80, drag.x - (event.clientY - drag.startY) * 0.35)),
-          y: drag.y + (event.clientX - drag.startX) * 0.35,
-        };
-      } else {
-        if (sceneRef.current?.matches(":focus-visible")) return;
-        const rect = sceneRef.current.getBoundingClientRect();
-        parallax.current = {
-          x: -(event.clientY - rect.top - rect.height / 2) * 0.025,
-          y: (event.clientX - rect.left - rect.width / 2) * 0.03,
-        };
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * ratio);
+      const pixelHeight = Math.round(height * ratio);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
       }
-      paint();
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      request();
     };
-    const down = (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0 || !event.target.closest(".holo-scene")) return;
-      dragRef.current = { ...orientation.current, startX: event.clientX, startY: event.clientY, pointerId: event.pointerId };
-      setDragging(true);
-      root.setPointerCapture(event.pointerId);
-    };
-    const up = (event) => finishDrag(event.pointerId);
-    const leave = () => {
-      if (dragRef.current) return;
-      parallax.current = { x: 0, y: 0 };
-      paint();
-    };
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerdown", down);
-    root.addEventListener("pointerup", up);
-    root.addEventListener("pointercancel", up);
-    root.addEventListener("lostpointercapture", up);
-    root.addEventListener("pointerleave", leave);
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    redraw.current = request;
+    resize();
     return () => {
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerdown", down);
-      root.removeEventListener("pointerup", up);
-      root.removeEventListener("pointercancel", up);
-      root.removeEventListener("lostpointercapture", up);
-      root.removeEventListener("pointerleave", leave);
-      const drag = dragRef.current;
-      dragRef.current = null;
-      if (drag && root.hasPointerCapture(drag.pointerId)) root.releasePointerCapture(drag.pointerId);
-      cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      redraw.current = null;
     };
-  }, [reduced, finishDrag, paint]);
+  }, [reduced, running, theme]);
+
+  const reset = () => {
+    view.current = { ...INITIAL_VIEW };
+    pointer.current = { x: 0, y: 0 };
+    elapsed.current = 0;
+    redraw.current?.();
+  };
 
   const rotateWithKeyboard = (event) => {
     if (event.key === "Home") { event.preventDefault(); reset(); return; }
-    const step = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [-15, 0], ArrowDown: [15, 0] }[event.key];
+    const step = KEYS[event.key];
     if (!step) return;
     event.preventDefault();
-    parallax.current = { x: 0, y: 0 };
-    orientation.current = {
-      x: Math.max(-80, Math.min(80, orientation.current.x + step[0])),
-      y: orientation.current.y + step[1],
-    };
-    paint();
+    pointer.current = { x: 0, y: 0 };
+    view.current = { x: clampTilt(view.current.x + step[0] * ROTATE_STEP), y: view.current.y + step[1] * ROTATE_STEP };
+    redraw.current?.();
   };
 
-  const isPaused = reduced || paused || !visible || !pageVisible || dragging;
+  const startDrag = (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag.current = { ...view.current, startX: event.clientX, startY: event.clientY, id: event.pointerId };
+    pointer.current = { x: 0, y: 0 };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+  };
+
+  const movePointer = (event) => {
+    if (event.pointerType !== "mouse") return;
+    if (drag.current) {
+      const start = drag.current;
+      view.current = {
+        x: clampTilt(start.x - (event.clientY - start.startY) * .006),
+        y: start.y + (event.clientX - start.startX) * .006,
+      };
+    } else if (running && !event.currentTarget.matches(":focus-visible")) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      pointer.current = {
+        x: (rect.top + rect.height / 2 - event.clientY) * .0009,
+        y: (event.clientX - rect.left - rect.width / 2) * .0009,
+      };
+    }
+    redraw.current?.();
+  };
+
+  const finishDrag = (event) => {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    setDragging(false);
+  };
+
   return (
-    <div ref={rootRef} className={`developer-visual hologram mode-${modeIndex}${isPaused ? " cube-paused" : ""}${dragging ? " is-dragging" : ""}`}>
-      <div ref={sceneRef} className="holo-scene" role="group" tabIndex={0}
-        aria-label="Interactive holographic cube" aria-describedby="cube-instructions" onKeyDown={rotateWithKeyboard}>
-        <div className="holo-parallax" aria-hidden="true"><div className="holo-tilt">
-          <div className="holo-spin" key={epoch}>
-            <div className="holo-cube">{FACES.map((face) => <div key={face} className={`holo-face face-${face}`} />)}</div>
-            <div className="holo-core">{FACES.map((face) => <div key={face} className={`holo-face face-${face}`} />)}</div>
-            <div className="holo-ring ring-a" /><div className="holo-ring ring-b" /><div className="holo-ring ring-c" />
-          </div>
-        </div></div>
+    <div className={`developer-visual atom-visual${dragging ? " is-dragging" : ""}`}>
+      <div ref={sceneRef} className="atom-scene" role="group" tabIndex={0}
+        aria-label="Decorative atom illustration" aria-describedby="atom-instructions"
+        data-motion={running ? "running" : "paused"} onKeyDown={rotateWithKeyboard}
+        onPointerDown={startDrag} onPointerMove={movePointer} onPointerUp={finishDrag} onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag} onPointerLeave={() => {
+          pointer.current = { x: 0, y: 0 };
+          redraw.current?.();
+        }}>
+        <canvas ref={canvasRef} aria-hidden="true" />
       </div>
       <div className="holo-controls">
         <div><span className="eyebrow">Site accent</span><strong aria-live="polite">{engineeringModes[modeIndex].name}</strong></div>
         <button className="icon-button" type="button" aria-label="Next engineering mode" title="Next engineering mode" onClick={() => onEngineeringModeChange(engineeringModes[(modeIndex + 1) % engineeringModes.length].id)}><ArrowRight size={18} /></button>
-        <button className="icon-button" type="button" aria-label={paused ? "Resume cube animation" : "Pause cube animation"} title={paused ? "Resume animation" : "Pause animation"} aria-pressed={paused} onClick={() => setPaused((current) => !current)}>{paused ? <Play size={17} /> : <Pause size={17} />}</button>
-        <button className="icon-button" type="button" aria-label="Reset cube" title="Reset cube" onClick={reset}><RotateCcw size={18} /></button>
+        <button className="icon-button" type="button" aria-label="Pause atom animation" title={reduced ? "Reduced motion is on" : paused ? "Resume atom animation" : "Pause atom animation"} aria-pressed={paused || reduced} disabled={reduced} onClick={() => setPaused((current) => !current)}>{paused || reduced ? <Play size={17} /> : <Pause size={17} />}</button>
+        <button className="icon-button" type="button" id="atom-reset" aria-label="Reset atom view" title="Reset atom view" onClick={reset}><RotateCcw size={18} /></button>
       </div>
-      <p id="cube-instructions" className="cube-instructions">Drag to rotate · Arrow keys to explore · Home to reset</p>
+      <p id="atom-instructions" className="atom-instructions">{reduced ? "Motion off · Arrow keys to rotate · Home to reset" : "Drag to rotate · Arrow keys to rotate · Home to reset"}</p>
     </div>
   );
 }
-
-export default DeveloperVisual;

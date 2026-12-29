@@ -41,14 +41,14 @@
   ],
   "socials": [
     {
-      "label": "GitHub",
-      "href": "https://github.com/dananjaya2002",
-      "icon": "Github"
-    },
-    {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/danidu-kavishan-a2b31126b/",
       "icon": "Linkedin"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/dananjaya2002",
+      "icon": "Github"
     },
     {
       "label": "Email",
