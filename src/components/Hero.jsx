@@ -3,7 +3,7 @@ import DeveloperVisual from "./DeveloperVisual.jsx";
 import Reveal from "./Reveal.jsx";
 import { HeadlineText, useStudioPointer } from "./StudioEffects.jsx";
 
-function Hero({ profile, engineeringMode, onEngineeringModeChange, onResumeOpen }) {
+function Hero({ profile, theme, engineeringMode, onEngineeringModeChange, onResumeOpen }) {
   const spotlightRef = useStudioPointer();
   return (
     <section ref={spotlightRef} id="home" className="hero section">
@@ -19,12 +19,14 @@ function Hero({ profile, engineeringMode, onEngineeringModeChange, onResumeOpen 
           </div>
           <div className="social-links hero-socials" aria-label="Social profiles">
             {profile.socials.map((social) => (
-              <a key={social.href} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label}><Icon name={social.icon} size={18} /></a>
+              <a key={social.href} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label} className={social.label === "LinkedIn" ? "hero-linkedin" : undefined}>
+                <Icon name={social.icon} size={18} />{social.label === "LinkedIn" && <span>LinkedIn</span>}
+              </a>
             ))}
           </div>
         </Reveal>
         <Reveal className="hero-visual" delay={120}>
-          <DeveloperVisual engineeringMode={engineeringMode} onEngineeringModeChange={onEngineeringModeChange} />
+          <DeveloperVisual theme={theme} engineeringMode={engineeringMode} onEngineeringModeChange={onEngineeringModeChange} />
         </Reveal>
       </div>
     </section>

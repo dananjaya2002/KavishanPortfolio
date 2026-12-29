@@ -29,31 +29,27 @@ function Navbar({ brand, nav, theme, onThemeToggle, onResumeOpen }) {
   }, [isOpen]);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const sectionHrefs = ["#home", ...nav.map((item) => item.href), "#skills"];
-    const sections = [...new Set(sectionHrefs)].map((href) => document.querySelector(href)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visibleEntry) {
-          const href = `#${visibleEntry.target.id}`;
-          setActiveHref(nav.some((item) => item.href === href) ? href : "");
-        }
-      },
-      { threshold: [0.25, 0.45, 0.65], rootMargin: "-18% 0px -55% 0px" },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const sections = [...document.querySelectorAll("main > section[id]")].reverse();
+    let frame = 0;
+    const syncNavigation = () => {
+      frame = 0;
+      setIsScrolled(window.scrollY > 16);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const section = atBottom ? sections[0] : sections.find((item) => item.getBoundingClientRect().top <= 126);
+      const href = section ? "#" + section.id : "";
+      setActiveHref(nav.some((item) => item.href === href) ? href : "");
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(syncNavigation);
+    };
+    syncNavigation();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [nav]);
 
   return (

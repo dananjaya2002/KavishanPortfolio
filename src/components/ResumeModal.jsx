@@ -16,7 +16,7 @@ function ResumeModal({ resume, isOpen, onClose }) {
         onClose();
       }
       if (event.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll("a[href], button:not([disabled]), iframe");
+        const focusable = dialogRef.current.querySelectorAll("a[href], button:not([disabled])");
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -59,15 +59,18 @@ function ResumeModal({ resume, isOpen, onClose }) {
             <h2>{resume.label}</h2>
           </div>
           <div className="modal-actions">
-            <a className="icon-button" href={resume.path} download={resume.downloadName} aria-label="Download resume">
+            <a className="icon-button" href={resume.path} target="_blank" rel="noreferrer" aria-label="Open Resume PDF in a new tab">
+              <Icon name="ExternalLink" />
+            </a>
+            <a className="icon-button" href={resume.path} download={resume.downloadName} aria-label="Download Resume">
               <Icon name="Download" />
             </a>
-            <button ref={closeButtonRef} className="icon-button" type="button" onClick={onClose} aria-label="Close resume preview">
+            <button ref={closeButtonRef} className="icon-button" type="button" onClick={onClose} aria-label="Close Resume preview">
               <Icon name="X" />
             </button>
           </div>
         </header>
-        <iframe title="Resume PDF preview" src={resume.path} />
+        <iframe title="Resume PDF preview" src={resume.path} tabIndex={-1} />
       </section>
     </div>
   );

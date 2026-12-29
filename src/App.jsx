@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import profile from "./data/profile.json";
 import about from "./data/about.json";
 import skills from "./data/skills.json";
@@ -15,7 +15,6 @@ import Projects from "./components/Projects.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ResumeModal from "./components/ResumeModal.jsx";
-import { BootIntro } from "./components/StudioEffects.jsx";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -23,6 +22,7 @@ function App() {
     catch { return "dark"; }
   });
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const [engineeringMode, setEngineeringMode] = useState(() => {
     try {
       const saved = localStorage.getItem("engineering-mode");
@@ -43,7 +43,6 @@ function App() {
 
   return (
     <>
-      <BootIntro />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar
         brand={profile.brand}
@@ -53,7 +52,7 @@ function App() {
         onResumeOpen={() => setIsResumeOpen(true)}
       />
       <main id="main-content" tabIndex={-1}>
-        <Hero profile={profile} engineeringMode={engineeringMode} onEngineeringModeChange={setEngineeringMode} onResumeOpen={() => setIsResumeOpen(true)} />
+        <Hero profile={profile} theme={theme} engineeringMode={engineeringMode} onEngineeringModeChange={setEngineeringMode} onResumeOpen={() => setIsResumeOpen(true)} />
         <Projects projects={projects} />
         <About about={about} profile={profile} onResumeOpen={() => setIsResumeOpen(true)} />
         <Experience experience={experience} />
@@ -64,7 +63,7 @@ function App() {
       <ResumeModal
         resume={profile.resume}
         isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
+        onClose={closeResume}
       />
     </>
   );

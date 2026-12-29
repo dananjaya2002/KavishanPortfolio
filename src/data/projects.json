@@ -15,12 +15,20 @@
       "slug": "dad-tv-streaming",
       "title": "DAD TV Video Streaming Solution",
       "category": "Media / Streaming / Full-Stack",
-      "filters": ["media"],
+      "filters": [
+        "media"
+      ],
       "featured": true,
       "homepageOrder": 1,
       "previewLabel": "DT",
       "role": "Full-Stack Developer",
-      "primaryTags": ["React", "TypeScript", "Node.js", "FFmpeg", "HLS"],
+      "primaryTags": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "FFmpeg",
+        "HLS"
+      ],
       "image": "/images/projects/dad-tv-streaming/cover.png",
       "accent": "red",
       "description": "A full-stack broadcasting and media-management platform developed for the Department of Agrarian Development, combining video uploads, live channel operations, multilingual news tickers, adaptive HLS delivery, stream monitoring, and automatic recovery.",
@@ -43,7 +51,29 @@
           "href": "https://tv.agrarian.lk/",
           "icon": "ExternalLink"
         }
-      ]
+      ],
+      "proof": "Adaptive HLS delivery and automatic stream recovery",
+      "details": {
+        "overview": "The Department of Agrarian Development needed one place to manage video and operate its internal broadcast channel. I independently built and maintained the full-stack platform during my contract.",
+        "highlights": [
+          "Built the upload and channel-management interface, including multilingual news tickers.",
+          "Integrated media processing, adaptive playback, stream monitoring, and automated recovery."
+        ],
+        "architecture": {
+          "flows": [
+            {
+              "label": "Media delivery",
+              "steps": [
+                "React upload and controls",
+                "Node.js and FFmpeg",
+                "HLS delivery"
+              ]
+            }
+          ],
+          "deployment": "Docker Compose and Nginx on Linux."
+        },
+        "checks": "The platform combined stream monitoring with automatic recovery for channel operations."
+      }
     },
     {
       "slug": "multivision",
@@ -64,7 +94,7 @@
       ],
       "image": "/images/projects/multivision/cover.svg",
       "accent": "cyan",
-      "description": "A local dashboard and CLI where a Codex coordinator delegates coding tasks to Codex and OpenCode specialists, each with its own permissions.",
+      "description": "A local dashboard and CLI for coordinating coding agents, scoping their access, and verifying the work they report.",
       "tags": [
         "Node.js",
         "CommonJS",
@@ -78,7 +108,7 @@
       ],
       "links": [
         {
-          "label": "Project website",
+          "label": "Documentation",
           "href": "https://multivision.sdkonline.dev/",
           "icon": "ExternalLink"
         },
@@ -98,8 +128,7 @@
         "highlights": [
           "The owner reviews directory access. The broker routes work by stable agent ID and capability, so changing a display name cannot redirect a task.",
           "A Codex coordinator delegates to eligible specialists through MCP. Each session keeps its native sandbox and approval rules.",
-          "MultiVision checks native receipts against reports. Recovery rechecks ownership and pending work, then keeps the checkout locked if worker exit cannot be verified.",
-          "GPT-6-Luna passed synthetic Read, Edit, fixed QA and Delegate checks in a disposable team. I verified cleanup after the run."
+          "MultiVision checks native receipts against reports. Recovery rechecks ownership and pending work, then keeps the checkout locked if worker exit cannot be verified."
         ],
         "architecture": {
           "image": "/images/projects/multivision/architecture.svg",
@@ -122,21 +151,32 @@
             "alt": "Recorded Codex and OpenCode activity for the EMBER Coffee demo task",
             "caption": "The dashboard retains agent activity and a link to the saved report."
           }
-        ]
-      }
+        ],
+        "checks": "For v1.0.14, two isolated GPT-6 Luna compatibility batches passed 8/8 capability checks in total (4/4 per batch), with cleanup verified for both. All five Windows and Ubuntu CI jobs passed. The compatibility batches covered controlled checks, including Read, Edit, fixed QA and Delegate. They don’t predict success on arbitrary coding tasks."
+      },
+      "proof": "v1.0.14 published · 5 Windows and Ubuntu CI jobs passed"
     },
     {
       "slug": "ai-stack-vm",
       "title": "AI Stack VM - Private Local RAG System",
       "category": "AI / RAG / Platform Engineering",
-      "filters": ["ai-ml", "platform"],
+      "filters": [
+        "ai-ml",
+        "platform"
+      ],
       "featured": true,
       "homepageOrder": 3,
       "previewLabel": "AS",
       "image": "/images/projects/ai-stack-vm/cover.png",
       "video": "/videos/AI_VM_Stack_Demo.mp4",
       "role": "AI Platform Developer",
-      "primaryTags": ["Python", "FastAPI", "Qdrant", "React", "llama.cpp"],
+      "primaryTags": [
+        "Python",
+        "FastAPI",
+        "Qdrant",
+        "React",
+        "llama.cpp"
+      ],
       "accent": "cyan",
       "description": "A self-hosted AI platform for running local large language models and retrieval-augmented generation over private engineering documents and source-code repositories, with authentication, rate limiting, and flexible Linux or OpenShift deployment.",
       "tags": [
@@ -165,8 +205,10 @@
           "alt": "Architecture diagram of the AI Stack VM private local RAG system",
           "deployment": "Podman/docker containers can be deployed"
         },
-        "gallery": []
-      }
+        "gallery": [],
+        "checks": "The recorded workflow demo shows the stack in use. The architecture diagram identifies the inference, retrieval, and deployment boundaries."
+      },
+      "proof": "Architecture diagram and recorded workflow demo"
     },
     {
       "slug": "real-time-voice-control",
@@ -234,14 +276,23 @@
       "slug": "pomescan",
       "title": "PomeScan - Offline Pomegranate Quality Monitoring",
       "category": "ML / Computer Vision / Mobile",
-      "filters": ["ai-ml", "mobile"],
+      "filters": [
+        "ai-ml",
+        "mobile"
+      ],
       "featured": true,
       "homepageOrder": 5,
       "image": "/images/projects/pomescan/cover.png",
       "role": "Mobile and Machine Learning Developer",
-      "primaryTags": ["Flutter", "Dart", "TensorFlow Lite", "YOLO", "Edge AI"],
+      "primaryTags": [
+        "Flutter",
+        "Dart",
+        "TensorFlow Lite",
+        "YOLO",
+        "Edge AI"
+      ],
       "accent": "green",
-      "description": "An offline Edge AI system for detecting pomegranate ripeness and classifying common fruit diseases directly on a smartphone. The project combines a Flutter mobile application, YOLO-based computer vision models, TensorFlow Lite deployment, and a custom desktop suite for image preprocessing, dataset annotation, model training, validation, and benchmarking.",
+      "description": "Built a Flutter app that uses TensorFlow Lite to assess pomegranate ripeness offline from a still image.",
       "tags": [
         "Flutter",
         "Dart",
@@ -268,22 +319,66 @@
           "href": "https://github.com/dananjaya2002/pomscan-pomogranate-detection-application/releases/tag/v1.0.0",
           "icon": "Download"
         }
-      ]
+      ],
+      "proof": "Android release and public model-pipeline code",
+      "details": {
+        "overview": "Assessing pomegranate ripeness with an image can be useful where connectivity is unreliable. I built the Flutter app and a desktop workflow for preparing images, annotating datasets, training and validating models, and exporting for mobile inference.",
+        "highlights": [
+          "Packaged a TensorFlow Lite model for standalone Android inference.",
+          "Kept the mobile app and model-preparation workflow in separate public repositories."
+        ],
+        "architecture": {
+          "flows": [
+            {
+              "label": "Offline inference",
+              "steps": [
+                "Still image in Flutter",
+                "TensorFlow Lite model",
+                "Ripeness result"
+              ]
+            }
+          ]
+        },
+        "checks": "The Android release and the public training and validation pipeline are available above."
+      }
     },
     {
       "slug": "mail-management-system",
       "title": "Mail Management System",
       "category": "Enterprise Workflows / Security / OpenShift / DevOps",
-      "filters": ["enterprise", "platform"],
+      "filters": [
+        "enterprise",
+        "platform"
+      ],
       "featured": true,
       "homepageOrder": 4,
       "previewLabel": "MM",
       "image": "/images/projects/mail-management-system/cover.png",
       "role": "Software Engineer – Full-Stack & Platform Engineering",
-      "primaryTags": ["PHP", "MySQL", "Redis", "OpenShift", "GitHub Actions"],
+      "primaryTags": [
+        "PHP",
+        "MySQL",
+        "Redis",
+        "OpenShift",
+        "GitHub Actions"
+      ],
       "accent": "blue",
       "description": "A production document-routing and approval platform for the Department of Agrarian Development, combining multi-level workflows, secure private document handling, audit trails, and controlled OpenShift releases.",
-      "tags": ["PHP", "MySQL", "Redis", "Red Hat OpenShift", "Kubernetes", "Kustomize", "GitHub Actions", "GHCR", "PVC", "Docker", "Podman", "PowerShell", "Linux"],
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Redis",
+        "Red Hat OpenShift",
+        "Kubernetes",
+        "Kustomize",
+        "GitHub Actions",
+        "GHCR",
+        "PVC",
+        "Docker",
+        "Podman",
+        "PowerShell",
+        "Linux"
+      ],
       "links": [],
       "details": {
         "overview": "A production document-routing and approval platform developed for the Department of Agrarian Development to manage official correspondence across departments and divisions. The system supports multi-level approval workflows, document distribution and tracking, minute notes, organizational hierarchies, granular permission-based access control, private document storage, audit trails, dashboards, and administrative workflows.",
@@ -324,8 +419,10 @@
             "alt": "Multi-level letter approval interface showing completed approvals and minute notes with an optional reply attachment",
             "caption": "Multi-level approval tracking with minute notes, comments, and optional reply-letter attachments."
           }
-        ]
-      }
+        ],
+        "checks": "Production-candidate checks covered authentication, document access, uploads and downloads, persistent storage, database and Redis connectivity, readiness, and liveness."
+      },
+      "proof": "Production-candidate access, storage and health checks"
     },
     {
       "slug": "farmernet",

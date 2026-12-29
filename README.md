@@ -1,6 +1,6 @@
 # Danidu Kavishan — Developer Portfolio
 
-A responsive personal portfolio for showcasing my software projects, technical skills, experience, and résumé. The site is built with React and Vite, with portfolio content kept in JSON files so it can be updated without changing component code.
+A responsive personal portfolio for showcasing my software projects, technical skills, experience, and resume. The site is built with React and Vite, with portfolio content kept in JSON files so it can be updated without changing component code.
 
 [View the live website](https://kavishan.sdkonline.dev/) · [GitHub profile](https://github.com/dananjaya2002) · [LinkedIn](https://www.linkedin.com/in/danidu-kavishan-a2b31126b/)
 
@@ -10,16 +10,16 @@ A responsive personal portfolio for showcasing my software projects, technical s
 - Light and dark themes with the preference saved locally
 - Featured-project view with category filters
 - Scroll reveal animations
-- Embedded résumé preview and PDF download
-- Accessible keyboard navigation and résumé dialog
+- Embedded resume preview and PDF download
+- Accessible keyboard navigation and resume dialog
 - Contact and social links
 - JSON-driven portfolio content
 
 ## Visual design
 
-The dark engineering-studio design uses a navy/cyan palette, a CSS 3D holographic cube, a short session-scoped boot intro, and an elastic two-column project grid. It was adapted from the existing Lovable reference into this React/Vite codebase. Saved light/dark preferences, original media, all 11 projects, search/filtering, and shareable case studies remain available.
+The engineering studio retains its navy and cyan identity and light theme. A shaded 3D atom occupies the original hero position. The project collection uses a stable, spacious grid with generous image areas and visible summaries.
 
-See [the design system](docs/design-system.md) for tokens, responsive layout, media rules, accessibility behavior, and the prototype reference. Portfolio content and original assets remain the source of truth; the prototype is not a production deployment.
+See [the design system](docs/design-system.md) for the motion controls, responsive layout, and project behavior.
 
 ## Tech stack
 
@@ -59,7 +59,7 @@ Vite will print the local development URL in the terminal, normally `http://loca
 ```text
 KavishanPortfolio/
 ├── public/
-│   ├── documents/          # Résumé PDF
+│   ├── documents/          # Resume PDF
 │   └── favicon.svg
 ├── src/
 │   ├── assets/             # Project images and other media
@@ -80,14 +80,14 @@ Most content can be changed in `src/data/`:
 
 | File | Content |
 | --- | --- |
-| `profile.json` | Name, introduction, navigation, social links, and résumé path |
+| `profile.json` | Name, introduction, navigation, social links, and resume path |
 | `projects.json` | Project cards, categories, tags, images, and links |
 | `skills.json` | Skill groups and technologies |
 | `experience.json` | Experience timeline and achievements |
 | `about.json` | Biography, highlights, and interests |
 | `contact.json` | Contact details and social profiles |
 
-Place project images in `public/images/projects/<project-slug>/`, using descriptive filenames such as `cover.png`, `architecture.png`, or `controlled-release.png`. Reference them in project data as `/images/projects/<project-slug>/<filename>`. Keep videos in `public/videos/` and documents such as a résumé in `public/documents/`. When adding an icon name to a data file, ensure it is also exported through `src/iconMap.jsx`.
+Place project images in `public/images/projects/<project-slug>/`, using descriptive filenames such as `cover.png`, `architecture.png`, or `controlled-release.png`. Reference them in project data as `/images/projects/<project-slug>/<filename>`. Keep videos in `public/videos/` and documents such as a resume in `public/documents/`. When adding an icon name to a data file, ensure it is also exported through `src/iconMap.jsx`.
 
 ## Production build
 
