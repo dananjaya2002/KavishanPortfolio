@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1030" viewBox="0 0 1200 1030" font-family="Segoe UI,Arial,sans-serif" fill="#f5faff">
+<defs>
+  <radialGradient id="bg" cx="75%" cy="48%" r="78%"><stop stop-color="#113765"/><stop offset="1" stop-color="#040919"/></radialGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#69cfff" opacity=".19"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="60" y="78" font-size="48" font-weight="700">Multi<tspan fill="#56d6ff">Vision</tspan>  /  Task lifecycle</text>
+<rect x="60" y="421" width="1080" height="385" rx="36" stroke="#789ff3" stroke-dasharray="10 6" stroke-width="3" fill="#06132b"/>
+<text x="90" y="472" font-size="26" fill="#9bcaff">HERDR</text>
+<g stroke="#71e8ff" stroke-width="5" fill="none">
+  <path d="M600 225V270m-10-12 10 12 10-12M600 385V455m-10-12 10 12 10-12M600 565V605H345V645m-10-12 10 12 10-12M600 605H855V645m-10-12 10 12 10-12"/>
+  <path d="M345 755V785H855V755M600 785V845m-10-12 10 12 10-12"/>
+</g>
+<g transform="translate(600 115)" text-anchor="middle">
+  <rect x="-410" width="820" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">Owner or client</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Dashboard, CLI or MCP request</text>
+</g>
+<g transform="translate(600 275)" text-anchor="middle">
+  <rect x="-480" width="960" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">MultiVision task broker</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Check directory access, agent ID and capabilities</text>
+</g>
+<g transform="translate(600 455)" text-anchor="middle">
+  <rect x="-345" width="690" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">Codex coordinator</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Delegate within the approved scope</text>
+</g>
+<g transform="translate(345 645)" text-anchor="middle">
+  <rect x="-230" width="460" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">Codex specialist</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Own permissions</text>
+</g>
+<g transform="translate(855 645)" text-anchor="middle">
+  <rect x="-230" width="460" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">OpenCode specialist</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Eligible tasks only</text>
+</g>
+<g transform="translate(600 845)" text-anchor="middle">
+  <rect x="-480" width="960" height="110" rx="20" fill="#0b213b" stroke="#55cdee" stroke-width="2"/>
+  <text y="45" font-size="36" font-weight="700">MultiVision dashboard</text>
+  <text y="86" font-size="30" fill="#c1dbfa">Check native receipts and display saved reports</text>
+</g>
+<text x="600" y="1004" text-anchor="middle" font-size="30" fill="#84ffe1">Native sandbox and approval rules remain in force.</text>
+</svg>
