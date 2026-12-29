@@ -92,7 +92,8 @@
         "MCP",
         "Herdr"
       ],
-      "image": "/images/projects/multivision/cover.svg",
+      "image": "https://multivision.sdkonline.dev/media/demo-thumbnail.png",
+      "video": "https://multivision.sdkonline.dev/media/multivision-demo.mp4",
       "accent": "cyan",
       "description": "A local dashboard and CLI for coordinating coding agents, scoping their access, and verifying the work they report.",
       "tags": [
