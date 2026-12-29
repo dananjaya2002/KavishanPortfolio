@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Segoe UI,Arial,sans-serif" fill="#f5faff">
+<defs>
+  <radialGradient id="bg" cx="75%" cy="48%" r="78%"><stop stop-color="#113765"/><stop offset="1" stop-color="#040919"/></radialGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#69cfff" opacity=".19"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g transform="translate(890 338)" fill="none" stroke="#5adfff">
+  <ellipse rx="255" ry="131" transform="rotate(0)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(10)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(20)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(30)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(40)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(50)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(60)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(70)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(80)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(90)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(100)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(110)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(120)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(130)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(140)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(150)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(160)" opacity=".45" stroke-width="2"/>
+  <ellipse rx="255" ry="131" transform="rotate(170)" opacity=".45" stroke-width="2"/>
+  <circle r="94" fill="#07132c" stroke-width="3"/>
+  <path d="M-48 33V-32L0 12 48-32V33" stroke-width="14" stroke-linejoin="round"/>
+  <g fill="#a5ffed" stroke="#0c5e95" stroke-width="7"><circle cy="-255" r="17"/><circle cx="-221" cy="128" r="17"/><circle cx="221" cy="128" r="17"/></g>
+</g>
+<text x="66" y="187" fill="#84ffe1" font-size="25" letter-spacing="5">LOCAL AI  /  CLI + MCP</text>
+<text x="60" y="320" font-size="106" font-weight="700" letter-spacing="-5">Multi<tspan fill="#56d6ff">Vision</tspan></text>
+<path d="M66 368H559" stroke="#45ccff" stroke-width="3"/>
+<text x="64" y="437" font-size="44" font-weight="600">AI agent orchestration</text>
+<text x="66" y="507" font-size="31" fill="#b7cdef">Codex   /   OpenCode   /   Herdr</text>
+</svg>

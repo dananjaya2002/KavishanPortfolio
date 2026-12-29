@@ -213,7 +213,9 @@ body.modal-open .holo-spin, body.modal-open .holo-ring { animation-play-state: p
 .project-showcase { position: relative; height: 404px; }
 .project-showcase .projects-grid { grid-auto-rows: 190px; }
 .project-showcase .projects-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-.project-showcase[data-hover-ready="false"] .spotlight-row:not(:focus-within) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (min-width: 769px) {
+  .project-showcase[data-hover-ready="false"] .spotlight-row:not(:focus-within) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
 .page-exit { animation: project-page-out 150ms ease-in both; pointer-events: none; }
 .page-enter { animation: project-page-in 180ms ease-out both; }
 @keyframes project-page-out { to { opacity: 0; transform: translateX(calc(-12px * var(--page-direction))); } }

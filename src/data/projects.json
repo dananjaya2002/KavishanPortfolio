@@ -46,12 +46,92 @@
       ]
     },
     {
+      "slug": "multivision",
+      "title": "MultiVision",
+      "category": "AI Agent Orchestration",
+      "filters": [
+        "ai-ml",
+        "platform"
+      ],
+      "featured": true,
+      "homepageOrder": 2,
+      "previewLabel": "MV",
+      "role": "Solo Developer",
+      "primaryTags": [
+        "Node.js",
+        "MCP",
+        "Herdr"
+      ],
+      "image": "/images/projects/multivision/cover.svg",
+      "accent": "cyan",
+      "description": "A local dashboard and CLI where a Codex coordinator delegates coding tasks to Codex and OpenCode specialists, each with its own permissions.",
+      "tags": [
+        "Node.js",
+        "CommonJS",
+        "Vanilla JavaScript",
+        "MCP",
+        "Session hooks",
+        "Herdr",
+        "Codex",
+        "OpenCode",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "Project website",
+          "href": "https://multivision.sdkonline.dev/",
+          "icon": "ExternalLink"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/dananjaya2002/multivision-agent-orchestrator",
+          "icon": "Github"
+        },
+        {
+          "label": "npm",
+          "href": "https://www.npmjs.com/package/multivision-agent-orchestrator",
+          "icon": "ExternalLink"
+        }
+      ],
+      "details": {
+        "overview": "A coding agent can finish a report while its session still holds a checkout. Reusing that directory too soon risks conflicting edits. I built MultiVision to track task outcomes and worker lifetimes separately. MultiVision manages assignments, directory access and checkout reservations. Herdr, an independent runtime, runs and observes the native sessions.",
+        "highlights": [
+          "The owner reviews directory access. The broker routes work by stable agent ID and capability, so changing a display name cannot redirect a task.",
+          "A Codex coordinator delegates to eligible specialists through MCP. Each session keeps its native sandbox and approval rules.",
+          "MultiVision checks native receipts against reports. Recovery rechecks ownership and pending work, then keeps the checkout locked if worker exit cannot be verified.",
+          "GPT-6-Luna passed synthetic Read, Edit, fixed QA and Delegate checks in a disposable team. I verified cleanup after the run."
+        ],
+        "architecture": {
+          "image": "/images/projects/multivision/architecture.svg",
+          "alt": "An owner submits a task to MultiVision. Its broker routes it to a Codex coordinator in Herdr. Scoped Codex and OpenCode specialists return results for verification and dashboard review.",
+          "deployment": "Windows-first CLI and local dashboard. Windows and Ubuntu CI cover automated checks. Native Linux operation remains unverified."
+        },
+        "gallery": [
+          {
+            "src": "/images/projects/multivision/team.webp",
+            "alt": "Expanded Product Delivery Team with a Codex coordinator and three specialists",
+            "caption": "Review team roles and model assignments before dispatch."
+          },
+          {
+            "src": "/images/projects/multivision/connections.webp",
+            "alt": "AI Connections lists Codex CLI and OpenCode as available",
+            "caption": "Runtime detection and model compatibility are separate checks."
+          },
+          {
+            "src": "/images/projects/multivision/report.webp",
+            "alt": "Recorded Codex and OpenCode activity for the EMBER Coffee demo task",
+            "caption": "The dashboard retains agent activity and a link to the saved report."
+          }
+        ]
+      }
+    },
+    {
       "slug": "ai-stack-vm",
       "title": "AI Stack VM - Private Local RAG System",
       "category": "AI / RAG / Platform Engineering",
       "filters": ["ai-ml", "platform"],
       "featured": true,
-      "homepageOrder": 2,
+      "homepageOrder": 3,
       "previewLabel": "AS",
       "image": "/images/projects/ai-stack-vm/cover.png",
       "video": "/videos/AI_VM_Stack_Demo.mp4",
@@ -94,7 +174,7 @@
       "category": "AI / Speech Recognition / Automation",
       "filters": ["ai-ml"],
       "featured": false,
-      "homepageOrder": 8,
+      "homepageOrder": 9,
       "image": "",
       "accent": "green",
       "description": "A modern AI-powered voice control system that lets users control a computer, browser, and media players using natural voice commands, powered by OpenAI Whisper and Silero VAD.",
@@ -118,7 +198,7 @@
       "category": "Mobile / Marketplace / Real-Time Messaging",
       "filters": ["mobile"],
       "featured": false,
-      "homepageOrder": 10,
+      "homepageOrder": 11,
       "image": "",
       "accent": "blue",
       "description": "A Flutter mobile application with Firebase backend that connects customers with service providers. Customers can find, view, bookmark, chat with, and rate service providers.",
@@ -137,7 +217,7 @@
       "category": "IoT / Smart Agriculture / Mobile",
       "filters": ["iot", "mobile"],
       "featured": false,
-      "homepageOrder": 9,
+      "homepageOrder": 10,
       "image": "",
       "accent": "lime",
       "description": "AGROW bridges modern technology with agriculture, enabling farmers to monitor soil conditions in real time and receive intelligent fertilizer recommendations through IoT sensors.",
@@ -156,7 +236,7 @@
       "category": "ML / Computer Vision / Mobile",
       "filters": ["ai-ml", "mobile"],
       "featured": true,
-      "homepageOrder": 4,
+      "homepageOrder": 5,
       "image": "/images/projects/pomescan/cover.png",
       "role": "Mobile and Machine Learning Developer",
       "primaryTags": ["Flutter", "Dart", "TensorFlow Lite", "YOLO", "Edge AI"],
@@ -196,7 +276,7 @@
       "category": "Enterprise Workflows / Security / OpenShift / DevOps",
       "filters": ["enterprise", "platform"],
       "featured": true,
-      "homepageOrder": 3,
+      "homepageOrder": 4,
       "previewLabel": "MM",
       "image": "/images/projects/mail-management-system/cover.png",
       "role": "Software Engineer – Full-Stack & Platform Engineering",
@@ -253,7 +333,7 @@
       "category": "Enterprise Workflows / Agricultural Data / Full-Stack",
       "filters": ["enterprise"],
       "featured": false,
-      "homepageOrder": 5,
+      "homepageOrder": 6,
       "previewLabel": "FW",
       "image": "",
       "accent": "lime",
@@ -275,7 +355,7 @@
       "category": "Private Cloud / Security / OpenShift / MCP Integration",
       "filters": ["enterprise", "platform"],
       "featured": false,
-      "homepageOrder": 6,
+      "homepageOrder": 7,
       "previewLabel": "NC",
       "image": "/images/projects/nextcloud-openshift/cover.png",
       "role": "Platform & Integration Engineer",
@@ -315,7 +395,7 @@
       "category": "Monitoring / OpenShift Virtualization / Platform Engineering",
       "filters": ["monitoring", "platform"],
       "featured": false,
-      "homepageOrder": 7,
+      "homepageOrder": 8,
       "previewLabel": "CM",
       "image": "/images/projects/checkmk-monitoring/cover.png",
       "role": "Platform & Monitoring Engineer",
@@ -364,7 +444,7 @@
       "category": "Environmental Monitoring / Data Visualization / Full-Stack",
       "filters": ["monitoring"],
       "featured": false,
-      "homepageOrder": 11,
+      "homepageOrder": 12,
       "image": "",
       "accent": "cyan",
       "description": "An interactive web application for real-time air quality monitoring in Colombo. Users can view detailed air quality information while administrators manage sensor data and user access.",
