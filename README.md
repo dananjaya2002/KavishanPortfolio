@@ -2,7 +2,7 @@
 
 A responsive personal portfolio for showcasing my software projects, technical skills, experience, and résumé. The site is built with React and Vite, with portfolio content kept in JSON files so it can be updated without changing component code.
 
-[View the live website](https://danidukavishan.site/) · [GitHub profile](https://github.com/dananjaya2002) · [LinkedIn](https://www.linkedin.com/in/danidu-kavishan-a2b31126b/)
+[View the live website](https://kavishan.sdkonline.dev/) · [GitHub profile](https://github.com/dananjaya2002) · [LinkedIn](https://www.linkedin.com/in/danidu-kavishan-a2b31126b/)
 
 ## Features
 
@@ -103,5 +103,5 @@ The generated `dist/` directory can be deployed to any static hosting service.
 **Danidu Kavishan** — Software Developer based in Colombo, Sri Lanka
 
 - Email: [kavishandananjaya2002@gmail.com](mailto:kavishandananjaya2002@gmail.com)
-- Website: [danidukavishan.site](https://danidukavishan.site/)
+- Website: [kavishan.sdkonline.dev](https://kavishan.sdkonline.dev/)
 - GitHub: [dananjaya2002](https://github.com/dananjaya2002)

@@ -17,10 +17,6 @@ function ProjectCard({ project, index, variant, onOpen, reveal = true }) {
         ) : (
           <span aria-hidden="true">{project.previewLabel || project.title.slice(0, 2).toUpperCase()}</span>
         )}
-        <span className="project-preview-action" aria-hidden="true">
-          <span><Icon name={project.video ? "Play" : "ArrowUpRight"} size={20} /></span>
-        </span>
-        {project.featured && <strong>Featured</strong>}
       </div>
 
       <div className="project-card-content">
@@ -31,9 +27,9 @@ function ProjectCard({ project, index, variant, onOpen, reveal = true }) {
         <div className="tag-list" aria-label="Key technologies">
           {visibleTags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>
-        <button className="project-card-open" type="button" aria-label={`View project: ${project.title}`} onClick={() => onOpen(project)}>
+        <button className="project-card-open" data-project={project.slug} type="button" aria-label={`View project: ${project.title}`} onClick={() => onOpen(project)}>
           View project
-          <Icon name="ArrowUpRight" size={17} />
+          <Icon name={project.video ? "Play" : "ArrowUpRight"} size={17} />
         </button>
       </div>
     </Card>
