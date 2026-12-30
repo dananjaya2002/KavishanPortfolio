@@ -98,11 +98,23 @@ export function drawAtom(ctx, width, height, view, elapsed, dark) {
   const sinX = Math.sin(view.x);
   const cosY = Math.cos(view.y);
   const sinY = Math.sin(view.y);
+  // Rotate the whole atom around its local origin before applying the user's view.
+  const rockPhase = elapsed / 16 * TURN;
+  const yaw = Math.sin(rockPhase) * .36;
+  const pitch = Math.sin(rockPhase * 2) * .18;
+  const cosYaw = Math.cos(yaw);
+  const sinYaw = Math.sin(yaw);
+  const cosPitch = Math.cos(pitch);
+  const sinPitch = Math.sin(pitch);
   const project = ({ x, y, z }) => {
-    const turnX = x * cosY + z * sinY;
-    const turnZ = z * cosY - x * sinY;
-    const turnY = y * cosX - turnZ * sinX;
-    const depth = y * sinX + turnZ * cosX;
+    const localX = x * cosYaw + z * sinYaw;
+    const afterYawZ = z * cosYaw - x * sinYaw;
+    const localY = y * cosPitch - afterYawZ * sinPitch;
+    const localZ = y * sinPitch + afterYawZ * cosPitch;
+    const turnX = localX * cosY + localZ * sinY;
+    const turnZ = localZ * cosY - localX * sinY;
+    const turnY = localY * cosX - turnZ * sinX;
+    const depth = localY * sinX + turnZ * cosX;
     const perspective = 1 / (1 - depth * .16);
     return { x: center.x + turnX * radius * perspective, y: center.y + turnY * radius * perspective, depth, perspective };
   };
