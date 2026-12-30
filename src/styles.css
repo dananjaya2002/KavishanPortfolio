@@ -186,7 +186,7 @@ h3 { line-height: 1.22; letter-spacing: -.025em; }
 .project-card-content { min-width: 0; display: flex; flex-direction: column; flex: 1; gap: 8px; padding: clamp(15px, 2vw, 24px); }
 .project-category { color: var(--primary); font: .74rem/1.55 var(--font-mono); text-transform: uppercase; }
 .project-card h3 { overflow-wrap: anywhere; color: var(--text); font-size: clamp(1.2rem, 1.9vw, 1.78rem); line-height: 1.2; margin: 0; }
-.project-role { color: var(--soft); font-size: .82rem; line-height: 1.5; }
+.project-type { color: var(--soft); font-size: .82rem; line-height: 1.5; }
 .project-card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.65; }
 .project-card p.project-proof { color: var(--soft); font-size: .83rem; font-weight: 600; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
