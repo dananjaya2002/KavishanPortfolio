@@ -19,7 +19,8 @@
         "media"
       ],
       "featured": true,
-      "homepageOrder": 1,
+      "homepageOrder": 2,
+      "projectType": "Department of Agrarian Development",
       "previewLabel": "DT",
       "role": "Full-Stack Developer",
       "primaryTags": [
@@ -84,7 +85,8 @@
         "platform"
       ],
       "featured": true,
-      "homepageOrder": 2,
+      "homepageOrder": 1,
+      "projectType": "Personal project",
       "previewLabel": "MV",
       "role": "Solo Developer",
       "primaryTags": [
@@ -155,7 +157,7 @@
         ],
         "checks": "For v1.0.14, two isolated GPT-6 Luna compatibility batches passed 8/8 capability checks in total (4/4 per batch), with cleanup verified for both. All five Windows and Ubuntu CI jobs passed. The compatibility batches covered controlled checks, including Read, Edit, fixed QA and Delegate. They don’t predict success on arbitrary coding tasks."
       },
-      "proof": "v1.0.14 published · 5 Windows and Ubuntu CI jobs passed"
+      "proof": "v1.0.14 published"
     },
     {
       "slug": "ai-stack-vm",
@@ -167,6 +169,7 @@
       ],
       "featured": true,
       "homepageOrder": 3,
+      "projectType": "Personal project",
       "previewLabel": "AS",
       "image": "/images/projects/ai-stack-vm/cover.png",
       "video": "/videos/AI_VM_Stack_Demo.mp4",
@@ -218,6 +221,7 @@
       "filters": ["ai-ml"],
       "featured": false,
       "homepageOrder": 9,
+      "projectType": "Personal project",
       "image": "",
       "accent": "green",
       "description": "A modern AI-powered voice control system that lets users control a computer, browser, and media players using natural voice commands, powered by OpenAI Whisper and Silero VAD.",
@@ -242,6 +246,7 @@
       "filters": ["mobile"],
       "featured": false,
       "homepageOrder": 11,
+      "projectType": "University project",
       "image": "",
       "accent": "blue",
       "description": "A Flutter mobile application with Firebase backend that connects customers with service providers. Customers can find, view, bookmark, chat with, and rate service providers.",
@@ -261,6 +266,7 @@
       "filters": ["iot", "mobile"],
       "featured": false,
       "homepageOrder": 10,
+      "projectType": "University project",
       "image": "",
       "accent": "lime",
       "description": "AGROW bridges modern technology with agriculture, enabling farmers to monitor soil conditions in real time and receive intelligent fertilizer recommendations through IoT sensors.",
@@ -283,6 +289,7 @@
       ],
       "featured": true,
       "homepageOrder": 5,
+      "projectType": "University project",
       "image": "/images/projects/pomescan/cover.png",
       "role": "Mobile and Machine Learning Developer",
       "primaryTags": [
@@ -353,6 +360,7 @@
       ],
       "featured": true,
       "homepageOrder": 4,
+      "projectType": "Department of Agrarian Development",
       "previewLabel": "MM",
       "image": "/images/projects/mail-management-system/cover.png",
       "role": "Software Engineer – Full-Stack & Platform Engineering",
@@ -432,6 +440,7 @@
       "filters": ["enterprise"],
       "featured": false,
       "homepageOrder": 6,
+      "projectType": "Department of Agrarian Development",
       "previewLabel": "FW",
       "image": "",
       "accent": "lime",
@@ -454,6 +463,7 @@
       "filters": ["enterprise", "platform"],
       "featured": false,
       "homepageOrder": 7,
+      "projectType": "Department of Agrarian Development",
       "previewLabel": "NC",
       "image": "/images/projects/nextcloud-openshift/cover.png",
       "role": "Platform & Integration Engineer",
@@ -494,6 +504,7 @@
       "filters": ["monitoring", "platform"],
       "featured": false,
       "homepageOrder": 8,
+      "projectType": "Department of Agrarian Development",
       "previewLabel": "CM",
       "image": "/images/projects/checkmk-monitoring/cover.png",
       "role": "Platform & Monitoring Engineer",
@@ -543,6 +554,7 @@
       "filters": ["monitoring"],
       "featured": false,
       "homepageOrder": 12,
+      "projectType": "University project",
       "image": "",
       "accent": "cyan",
       "description": "An interactive web application for real-time air quality monitoring in Colombo. Users can view detailed air quality information while administrators manage sensor data and user access.",

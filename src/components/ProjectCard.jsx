@@ -15,7 +15,7 @@ export default function ProjectCard({ project, onOpen }) {
       <div className="project-card-content">
         <span className="project-category">{project.category}</span>
         <h3>{project.title}</h3>
-        {project.role && <span className="project-role">{project.role}</span>}
+        {project.projectType && <span className="project-type">{project.projectType}</span>}
         <p>{project.description}</p>
         {project.proof && <p className="project-proof">{project.proof}</p>}
         <div className="tag-list" aria-label="Key technologies">
