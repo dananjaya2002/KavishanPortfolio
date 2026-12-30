@@ -19,7 +19,7 @@
         "media"
       ],
       "featured": true,
-      "homepageOrder": 1,
+      "homepageOrder": 2,
       "previewLabel": "DT",
       "role": "Full-Stack Developer",
       "primaryTags": [
@@ -84,9 +84,9 @@
         "platform"
       ],
       "featured": true,
-      "homepageOrder": 2,
+      "homepageOrder": 1,
       "previewLabel": "MV",
-      "role": "Solo Developer",
+      "role": "Creator & Maintainer",
       "primaryTags": [
         "Node.js",
         "MCP",
@@ -155,7 +155,7 @@
         ],
         "checks": "For v1.0.14, two isolated GPT-6 Luna compatibility batches passed 8/8 capability checks in total (4/4 per batch), with cleanup verified for both. All five Windows and Ubuntu CI jobs passed. The compatibility batches covered controlled checks, including Read, Edit, fixed QA and Delegate. They don’t predict success on arbitrary coding tasks."
       },
-      "proof": "v1.0.14 published · 5 Windows and Ubuntu CI jobs passed"
+      "proof": "v1.0.14 published"
     },
     {
       "slug": "ai-stack-vm",
